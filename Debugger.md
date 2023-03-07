@@ -317,7 +317,7 @@ Here is an example of an interactively defined conditional break point
 (not possible from the standard GUI debugger). 
 First we define the trigger function.
 It will get the current variable bindings as the argument
-and must return either `true`` OR `false`:
+and must return either `true` OR `false`:
 
     1> F = fun(Bindings) -> case int:get_binding('SSL', Bindings) of
                                {value,nossl} -> true;
@@ -327,7 +327,7 @@ and must return either `true`` OR `false`:
     #Fun<erl_eval.6.50752066>
  
 
-Now we set our interctively defined break point:
+Now we set our interactively defined break point:
 
     2> edbg:it(yaws_server, 1191, F).
     ok
