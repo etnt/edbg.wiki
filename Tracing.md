@@ -179,6 +179,8 @@ We can also search among the return values:
     Call: yaws:make_allow_header/1 , return value:
     -----------------------------------
     ["Allow: GET, POST, OPTIONS, HEAD\r\n"]
+    
+## The monotonic_ts Option    
 
 By using the option `monotonic_ts`, we will also see the
 elapsed monotonic time, in nano seconds, from the first
@@ -198,6 +200,8 @@ function call.
     7: <0.315.0> yaws_server:acceptor0/2 - 104797
     8:  <0.315.0> yaws_server:do_accept/1 - 110475
     9: <0.297.0> yaws_server:aloop/4 - 142479
+
+## The send_receive Option
 
 By using the option `send_receive``, we will also see sent and
 received messages by any "known" pid. With "known" pid we mean
@@ -252,6 +256,8 @@ in order to get a cleaner output:
      11:   <0.651.0> yaws_server:acceptor/1
      13:   <0.651.0> yaws_server:gserv_loop/4
 
+## The Memory Option
+
 By using the option `memory`, we will also track the memory usage.
 Not however that this is not a built in support from the trace functions;
 instead `edbg` reads the memory of a process as soon as it receive a trace
@@ -278,4 +284,108 @@ We can toggle on/off the display of the memory output:
 
     tlist> off memory
     turning off display of memory usage
+    
+## Evaluate Expressions    
+
+We can evaluate arbitrary Erlang expressions in order to
+explore alternatives to what was traced:
+
+Here we will use the commands: `set`/`let`/`eval`/`xall`/`xnall`` , where:
+   
+* set   - Bind a variable to the specified argument value.
+* let   - Bind a variable to the result of evaluating an expression.
+* eval  - Evaluate an arbitrary expression.
+* xall  - Re-compile and load a module with the export-all flag set.
+* xnall - Delete the current module and reload it from the code path.
+
+In the help the commands are shown as:
+
+    tlist> h
+       ...snip..
+     (set) <Var> <N> <ArgN>  (let) <Var> <Expr>
+     (eval) <Expr>  (xall/xnall) <Mod>
+
+Let's look at the following function:
+
+    tlist> a 304
+     304:     <0.399.0> restconf:keymember/3
+     305:      <0.399.0> restconf:keymember/3
+
+    tlist> s 304
+     Call: restconf:keymember/3
+     -----------------------------------
+     keymember(Keys, Pos, [Tuple|Tuples]) ->
+
+First we study the argument values...
+
+    tlist> s 304 1
+     Call: restconf:keymember/3 , argument 1:
+     -----------------------------------
+     [streamcontent,streamcontent_with_timeout,get_more]
+
+    tlist> s 304 3
+     Call: restconf:keymember/3 , argument 3:
+     -----------------------------------
+     [{header,{"Last-Modified","Thu, 23 Feb 2023 08:36:23 GMT"}},
+      {header,{"Etag","W/\"1677-141382-981909+json\""}},
+      {status,201},
+      {header,["Location: ",
+               [["http","://","localhost",":8008"],
+                [47,114,101,115,116,99,111,110,102,47,"data",47,"example-jukebox",
+                 58,"jukebox",[]]]]}]
+                
+...and then what the function return:
+
+    tlist> r 304
+     Call: restconf:keymember/3 , return value:
+     -----------------------------------
+     false
+    
+Now let us explore what it returns if `status` would
+have been present in the list of the first argument.
+   
+First bind a variable to the first argument value:
+
+    tlist> set Keys 304 1
+
+Bind a variable to a list where `status` is added:
+
+    tlist> let MyKeys [status|Keys].
+    [status,streamcontent,streamcontent_with_timeout,get_more]
+   
+Bind a variable to the third argument value:
+
+    tlist> set Tuples 304 3
+
+Make a call to the function with the new argument values:
+
+    tlist> eval restconf:keymember(MyKeys, 1, Tuples).
+     {'EXIT',{undef,[{restconf,keymember, ....snip...
+    
+Since the function is not exported we get a crash;
+so we can now recompile and load the module with
+the `export-all` flag set:
+
+    tlist> xall restconf
+     Module: restconf
+     MD5: 43cfd2bafb2e45b864ddbf90b7e2231f
+     Object file: /home/tobbe/work/git/trunk/lib/rest/src/restconf
+     Compiler options:  [debug_info,export_all,compressed]
+       ....snip...
+
+And now we can now make the call to the function:
+
+    tlist> eval restconf:keymember(MyKeys, 1, Tuples).
+     true
+
+Finally, we reload the original module
+(which does not have `export-all` set):
+
+    tlist> xnall restconf
+     ....snip...
+
+Verify that the function is not exported:
+
+    tlist> eval restconf:keymember(MyKeys, 1, Tuples).
+     {'EXIT',{undef,[{restconf,keymember, ...
 
