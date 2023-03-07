@@ -276,9 +276,9 @@ To see where we are at the moment:
 
 We can change the amount of context to be shown:
 
-   (<0.648.0>)> x 15
- 
-   (<0.648.0>)> a
+    (<0.648.0>)> x 15
+  
+    (<0.648.0>)> a
     MODULE: yaws_server.erl
     1223:                         true  -> {ok, Num+1};
     1224:                         false -> aloop(CliSock, IPPort, GS, Num+1)
