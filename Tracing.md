@@ -292,7 +292,7 @@ explore alternatives to what was traced:
 
 Here we will use the commands: `set`/`let`/`eval`/`xall`/`xnall`` , where:
    
-* set   - Bind a variable to the specified argument value.
+* set   - Bind a variable to the specified argument or return value.
 * let   - Bind a variable to the result of evaluating an expression.
 * eval  - Evaluate an arbitrary expression.
 * xall  - Re-compile and load a module with the export-all flag set.
@@ -302,7 +302,7 @@ In the help the commands are shown as:
 
     tlist> h
        ...snip..
-     (set) <Var> <N> <ArgN>  (let) <Var> <Expr>
+     (set) <Var> <N> [<ArgN>]  (let) <Var> <Expr>
      (eval) <Expr>  (xall/xnall) <Mod>
 
 Let's look at the following function:
@@ -389,3 +389,6 @@ Verify that the function is not exported:
     tlist> eval restconf:keymember(MyKeys, 1, Tuples).
      {'EXIT',{undef,[{restconf,keymember, ...
 
+Note that you can also set a Variable to what a traced function
+returned by simply omitting to give the `ArgN` argument to the
+`set` command.
