@@ -391,4 +391,8 @@ Verify that the function is not exported:
 
 Note that you can also set a Variable to what a traced function
 returned by simply omitting to give the `ArgN` argument to the
-`set` command.
+`set` command. Example, counting how many elements a function returned:
+
+    tlist> set X 20645
+    tlist> eval erlang:length(X).
+    161
