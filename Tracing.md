@@ -290,7 +290,7 @@ We can toggle on/off the display of the memory output:
 We can evaluate arbitrary Erlang expressions in order to
 explore alternatives to what was traced:
 
-Here we will use the commands: `set`/`let`/`eval`/`xall`/`xnall`` , where:
+Here we will use the commands: `set`/`let`/`eval`/`xall`/`xnall` , where:
    
 * set   - Bind a variable to the specified argument or return value.
 * let   - Bind a variable to the result of evaluating an expression.
