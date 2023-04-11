@@ -396,3 +396,21 @@ returned by simply omitting to give the `ArgN` argument to the
     tlist> set X 20645
     tlist> eval erlang:length(X).
     161
+
+You can also set a variable by using record-field syntax.
+Example, let's say we want to extract the `client_ip_port`field
+from a Yaws `#arg{}` record:
+
+    tlist> pr 24 1                                                                                                                                                                                                       
+                                                                                                                                                                                                                      
+    Call: restconf:out/1 , argument 1:                                                                                                                                                                                   
+    -----------------------------------                                                                                                                                                                                  
+    #arg{clisock = #Port<0.112>,                                                                                                                                                                                         
+         client_ip_port = {{127,0,0,1},37290},                                                                                                                                                                           
+         headers = #headers{connection = undefined,accept = "*/*",host = "localhost:8080",
+        ...
+    
+    tlist> set IpPort 24 1 #arg.client_ip_port           
+    tlist> eval IpPort.                                  
+    {{127,0,0,1},37290}
+
