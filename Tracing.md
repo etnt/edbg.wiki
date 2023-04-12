@@ -25,7 +25,10 @@ loading the trace info to be displayed.
     (s)how <N> [<ArgN>] (r)etval <N> ra(w) <N>
     (pr)etty print record <N> <ArgN>
     (f)ind <M>:<Fx> [<ArgN> <ArgVal>] | <RetVal>
+    (on)/(off) send_receive | memory
     (p)agesize <N> (q)uit
+    (set) <Var> <N> [<ArgN>]  (let) <Var> <Expr>
+    (eval) <Expr>  (xall/xnall) <Mod>
     
 As can be seen, we first get a compact help text showing
 what commands we can use. We then get the beginning of
