@@ -52,7 +52,7 @@ function call.
     19:          <0.259.0> yaws:setopts/3
     tlist>
 
-As you can see, we get pretty output where we can follow the
+As you can see, we get a pretty output where we can follow the
 chain of execution without drowning in output which would be
 the case if we should have displayed the contents of all the
 arguments to the functions.
