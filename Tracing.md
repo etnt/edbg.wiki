@@ -284,6 +284,20 @@ We can toggle on/off the display of the memory output:
 
     tlist> off memory
     turning off display of memory usage
+
+## Default values in ~/.edbg
+
+It is possible to define some default values in your `~/.edbg` file.
+The values are:
+
+    {log_file, <string>}.
+    {max_msgs, <integer>}.
+    {trace_time, <integer>}.
+    {monotonic_ts, <boolean>}.
+    {send_receive, <boolean>}.
+    {memory, <boolean>}.
+
+Make sure to end each line with a dot!
     
 ## Evaluate Expressions    
 
