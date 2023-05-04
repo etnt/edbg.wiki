@@ -431,3 +431,60 @@ from a Yaws `#arg{}` record:
     tlist> eval IpPort.                                  
     {{127,0,0,1},37290}
 
+## Elixir support
+
+We can also use `edbg` in an Elixir context. To start tracing from the `iex` shell:
+
+    iex(2)> :edbg.fstart([Elixir.TableTennis.App,Elixir.TableTennis.Repo,
+                          Elixir.TableTennisWeb.PlayerController],
+                         max_msgs: 1000000)
+
+Run your code, stop the tracing and list the result as usual:
+
+    iex(4)> :edbg.fstop()                                                                                                                                                                                                
+    :ok                                                                                                                                                                                                                  
+    iex(5)> :edbg.file() 
+
+The output will look something like:
+
+    14: <0.698.0> 'Elixir.TableTennis.Repo':all/2                                                                                                                                                                        
+    15:  <0.698.0> 'Elixir.TableTennis.Repo':default_options/1                                                                                                                                                           
+    17:  <0.698.0> 'Elixir.TableTennis.Repo':prepare_query/3                                                                                                                                                             
+    20: <0.698.0> 'Elixir.TableTennis.Repo':put_dynamic_repo/1                                                                                                                                                           
+    22: <0.698.0> 'Elixir.TableTennisWeb.PlayerController':init/1                                                                                                                                                        
+    24: <0.698.0> 'Elixir.TableTennisWeb.PlayerController':call/2                                                                                                                                                        
+    25:  <0.698.0> 'Elixir.TableTennisWeb.PlayerController':phoenix_controller_pipeline/2                                                                                                                                
+    26:   <0.698.0> 'Elixir.TableTennisWeb.PlayerController':action/2                                                                                                                                                    
+    27:    <0.698.0> 'Elixir.TableTennisWeb.PlayerController':'action (overridable 2)'/2                                                                                                                                 
+    28:     <0.698.0> 'Elixir.TableTennisWeb.PlayerController':index/2                                                                                                                                                   
+    29:      <0.698.0> 'Elixir.TableTennis.App':list_players/0
+
+It looks very much like for Erlang code. The exception is that not all source code an be shown.
+This is due to the fact that with Elixir you can inject source code at compile time, which makes
+it hard to locate where the actual source is defined. But for code that are not injected, it looks
+similar to the Erlang output:
+
+    tlist> s 28
+        
+    Call: 'Elixir.TableTennisWeb.PlayerController':index/2
+    -----------------------------------
+    def index(conn, _params) do
+    
+    -----------------------------------
+    tlist> s 28 2
+          
+    Call: 'Elixir.TableTennisWeb.PlayerController':index/2 , argument 2:
+    -----------------------------------
+    #{}
+    tlist> s 28 1
+        
+    Call: 'Elixir.TableTennisWeb.PlayerController':index/2 , argument 1:
+    -----------------------------------
+    #{'__struct__' => 'Elixir.Plug.Conn',
+      adapter =>
+          {'Elixir.Plug.Cowboy.Conn',#{bindings => #{},body_length => 0,
+                                       cert => undefined,has_body => false,
+    ...snip...
+
+We can also inspect the return value as expected while other functionality won't work,
+for example, we can't pretty print records.
