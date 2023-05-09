@@ -459,7 +459,7 @@ The output will look something like:
     28:     <0.698.0> 'Elixir.TableTennisWeb.PlayerController':index/2                                                                                                                                                   
     29:      <0.698.0> 'Elixir.TableTennis.App':list_players/0
 
-It looks very much like for Erlang code. The exception is that not all source code an be shown.
+It looks very much like for Erlang code. The exception is that not all source code can be shown.
 This is due to the fact that with Elixir you can inject source code at compile time, which makes
 it hard to locate where the actual source is defined. But for code that are not injected, it looks
 similar to the Erlang output:
