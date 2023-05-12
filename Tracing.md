@@ -24,7 +24,7 @@ loading the trace info to be displayed.
     (h)elp (a)t [<N>] (d)own (u)p (t)op (b)ottom
     (s)how <N> [<ArgN>] (r)etval <N> ra(w) <N>
     (pr)etty print record <N> <ArgN>
-    (f)ind <M>:<Fx> [<ArgN> <ArgVal>] | <RetVal>
+    (f)ind <RegExp> [<ArgN> <ArgRegExp>] | ~r<RegExp>
     (on)/(off) send_receive | memory
     (p)agesize <N> (q)uit
     (set) <Var> <N> [<ArgN>]  (let) <Var> <Expr>
@@ -144,7 +144,7 @@ Set it with the `p(age)` command. Example, display (roughly)
 
 The trace output can be huge so we can search for a particular
 function call that we are interested in.
-Note that it is enough to just specify a prefix of the function name:
+Note that you can specify a RegExp for searching among the Mod:Fun calls.
 
     tlist> f yaws:decode_b
     32:           <0.537.0> yaws:decode_base64/1
@@ -168,9 +168,10 @@ Here the 2'nd argument of yaws:setopts should contain 'packet_size':
     [{packet,httph},{packet_size,16384}]
 
 
-We can also search among the return values:
+To search among the return values we prefix our search string
+with a `~r` sigil:
 
-    tlist> f GET
+    tlist> f ~rGET
     184:           <0.537.0> yaws:make_allow_header/1
     187:          <0.537.0> yaws_server:deliver_accumulated/1
     188:           <0.537.0> yaws:outh_get_content_encoding/0
