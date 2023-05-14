@@ -570,7 +570,7 @@ We can go to the bottom and find when we succeed.
     1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3                                                                                                                                                  
     1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1  
 
-Now we can see what the read operation returns when it suceeds:
+Now we can see what the read operation returns when it succeeds:
 
     tlist> r 1406                                                                                                                                                                                                       
                                                                                                                                                                                                                         
@@ -580,40 +580,40 @@ Now we can see what the read operation returns when it suceeds:
 
 We can study the input arguments:
 
-   tlist> s 1406 1                                                                                                                                                                                                     
-                                                                                                                                                                                                                    
-   Call: 'Elixir.Circuits.I2C':read/3 , argument 1:                                                                                                                                                                    
-   -----------------------------------                                                                                                                                                                                 
-   #Ref<0.1309996122.4082761737.112790>                                                                                                                                                                                
-   tlist> s 1406 2                                                                                                                                                                                                     
-                                                                                                                                                                                                                       
-   Call: 'Elixir.Circuits.I2C':read/3 , argument 2:
-   -----------------------------------
-   119                                                                                                       
-   tlist> s 1406 3                                                                                           
-                                                      
-   Call: 'Elixir.Circuits.I2C':read/3 , argument 3:    
-   -----------------------------------                                                                       
-   1   
+    tlist> s 1406 1                                                                                                                                                                                                     
+                                                                                                                                                                                                                     
+    Call: 'Elixir.Circuits.I2C':read/3 , argument 1:                                                                                                                                                                    
+    -----------------------------------                                                                                                                                                                                 
+    #Ref<0.1309996122.4082761737.112790>                                                                                                                                                                                
+    tlist> s 1406 2                                                                                                                                                                                                     
+                                                                                                                                                                                                                        
+    Call: 'Elixir.Circuits.I2C':read/3 , argument 2:
+    -----------------------------------
+    119                                                                                                       
+    tlist> s 1406 3                                                                                           
+                                                        
+    Call: 'Elixir.Circuits.I2C':read/3 , argument 3:    
+    -----------------------------------                                                                       
+    1   
 
 To be able to show the source of the function head we need to copy
 the trace output file to our development host where we have the source code:
 
-   ❯ scp nerves-5023:/data/edbg.trace .                                                                       
-   edbg.trace 
-   
-   iex(1)> :edbg.file('edbg.trace')
-   
-   tlist> a 1406
-   1406:       <0.1190.0> 'Elixir.Circuits.I2C':read/3
-   1407:        <0.1190.0> 'Elixir.Circuits.I2C':read/4
-   1408:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2
-   1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3
-   1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1
-   tlist> s 1406
-          
-   Call: 'Elixir.Circuits.I2C':read/3
-   -----------------------------------
-   def read(i2c_bus, address, bytes_to_read, opts \\ []) do
+    ❯ scp nerves-5023:/data/edbg.trace .                                                                       
+    edbg.trace 
+    
+    iex(1)> :edbg.file('edbg.trace')
+    
+    tlist> a 1406
+    1406:       <0.1190.0> 'Elixir.Circuits.I2C':read/3
+    1407:        <0.1190.0> 'Elixir.Circuits.I2C':read/4
+    1408:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2
+    1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3
+    1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1
+    tlist> s 1406
+            
+    Call: 'Elixir.Circuits.I2C':read/3
+    -----------------------------------
+    def read(i2c_bus, address, bytes_to_read, opts \\ []) do
 
                         
