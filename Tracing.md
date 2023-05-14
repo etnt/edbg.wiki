@@ -169,9 +169,9 @@ Here the 2'nd argument of yaws:setopts should contain 'packet_size':
 
 
 To search among the return values we prefix our search string
-with a `~r` sigil:
+with the `fr` (Find Return value):
 
-    tlist> f ~rGET
+    tlist> fr GET
     184:           <0.537.0> yaws:make_allow_header/1
     187:          <0.537.0> yaws_server:deliver_accumulated/1
     188:           <0.537.0> yaws:outh_get_content_encoding/0
@@ -487,5 +487,36 @@ similar to the Erlang output:
                                        cert => undefined,has_body => false,
     ...snip...
 
-We can also inspect the return value as expected while other functionality won't work,
+We can also do a search as expected while other functionality won't work,
 for example, we can't pretty print records.
+
+For situations where you may not run on a r/w file system, e.g in a Nerves
+device context, you can do like:
+
+    Nerves CLI help: https://hexdocs.pm/nerves/iex-with-nerves.html                                                                                                                                                     
+                                                                                                                                                                                                                       
+    Toolshed imported. Run h(Toolshed) for more info.                                                                                                                                                                   
+    iex(1)> :edbg.fstart([Circuits.I2C], max_msgs: 1000, log_file: '/data/edbg.trace', cfg_file: '/data/edbg.config')                                                                                                   
+    :ok                                                                                                                                                                                                                 
+    iex(2)> alias Circuits.I2C                                                                                                                                                                                          
+    Circuits.I2C                                                                                                                                                                                                        
+    iex(3)> I2C.detect_devices()                                                                                                                                                                                        
+    Devices on I2C bus "i2c-1":                                                                                                                                                                                         
+     * 72  (0x48)                                                                                                                                                                                                       
+     * 88  (0x58)                                                                                                                                                                                                       
+     * 119  (0x77)                                                                                                                                                                                                      
+                                                                                                                                                                                                                       
+    3 devices detected on 1 I2C buses                                                                                                                                                                                   
+    iex(4)> :edbg.fstop()                                                                                                                                                                                               
+    :ok                                                                                                                                                                                                                 
+    iex(5)> :edbg.file('/data/edbg.trace')                                                                                                                                                                              
+                                                                                                                                                                 
+    0: <0.1189.0> 'Elixir.Circuits.I2C':'__info__'/1                                                                                                                                                                  
+    2: <0.1189.0> 'Elixir.Circuits.I2C':detect_devices/0                                                                                                                                                              
+    3:  <0.1189.0> 'Elixir.Circuits.I2C':bus_names/0                                                                                                                                                                  
+    4:   <0.1189.0> 'Elixir.Circuits.I2C':'-bus_names/0-fun-0-'/1                                                                                                                                                     
+    7:  <0.1189.0> 'Elixir.Circuits.I2C':detect_and_print/2                                                                                                                                                           
+    8:   <0.1189.0> 'Elixir.Circuits.I2C':detect_devices/1  
+
+In this case it may even be a good idea to copy the '/data/edbg.trace' trace
+output file to your development host for further inspection.
