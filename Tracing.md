@@ -496,27 +496,124 @@ device context, you can do like:
     Nerves CLI help: https://hexdocs.pm/nerves/iex-with-nerves.html                                                                                                                                                     
                                                                                                                                                                                                                        
     Toolshed imported. Run h(Toolshed) for more info.                                                                                                                                                                   
-    iex(1)> :edbg.fstart([Circuits.I2C], max_msgs: 1000, log_file: '/data/edbg.trace', cfg_file: '/data/edbg.config')                                                                                                   
+    iex(1)> :edbg.fstart([Circuits.I2C], max_msgs: 10000 , log_file: '/data/edbg.trace', cfg_file: false)                                                                                                               
     :ok                                                                                                                                                                                                                 
     iex(2)> alias Circuits.I2C                                                                                                                                                                                          
     Circuits.I2C                                                                                                                                                                                                        
     iex(3)> I2C.detect_devices()                                                                                                                                                                                        
     Devices on I2C bus "i2c-1":                                                                                                                                                                                         
-     * 72  (0x48)                                                                                                                                                                                                       
-     * 88  (0x58)                                                                                                                                                                                                       
-     * 119  (0x77)                                                                                                                                                                                                      
+    * 72  (0x48)                                                                                                                                                                                                       
+    * 88  (0x58)                                                                                                                                                                                                       
+    * 119  (0x77)                                                                                                                                                                                                      
                                                                                                                                                                                                                        
     3 devices detected on 1 I2C buses                                                                                                                                                                                   
     iex(4)> :edbg.fstop()                                                                                                                                                                                               
     :ok                                                                                                                                                                                                                 
     iex(5)> :edbg.file('/data/edbg.trace')                                                                                                                                                                              
-                                                                                                                                                                 
-    0: <0.1189.0> 'Elixir.Circuits.I2C':'__info__'/1                                                                                                                                                                  
-    2: <0.1189.0> 'Elixir.Circuits.I2C':detect_devices/0                                                                                                                                                              
-    3:  <0.1189.0> 'Elixir.Circuits.I2C':bus_names/0                                                                                                                                                                  
-    4:   <0.1189.0> 'Elixir.Circuits.I2C':'-bus_names/0-fun-0-'/1                                                                                                                                                     
-    7:  <0.1189.0> 'Elixir.Circuits.I2C':detect_and_print/2                                                                                                                                                           
-    8:   <0.1189.0> 'Elixir.Circuits.I2C':detect_devices/1  
+                                                                                                                                                                                                                        
+    (h)elp (a)t [<N>] (d)own (u)p (t)op (b)ottom                                                                                                                                                                       
+    (s)how <N> [<ArgN>] (r)etval <N> ra(w) <N>                                                                                                                                                                         
+    (pr)etty print record <N> <ArgN>                                                                                                                                                                                   
+    (f)ind <RegExp> [<ArgN> <ArgRegExp>]  (fr) <RetRegExp>                                                                                                                                                             
+    (on)/(off) send_receive | memory                                                                                                                                                                                   
+    (p)agesize <N> (q)uit                                                                                                                                                                                              
+    (set) <Var> <N> [<ArgN>]  (let) <Var> <Expr>                                                                                                                                                                       
+    (eval) <Expr>  (xall/xnall) <Mod>                                                                                                                                                                                  
+     0: <0.1190.0> 'Elixir.Circuits.I2C':'__info__'/1                                                                                                                                                                 
+     2: <0.1190.0> 'Elixir.Circuits.I2C':detect_devices/0                                                                                                                                                             
+     3:  <0.1190.0> 'Elixir.Circuits.I2C':bus_names/0                                                                                                                                                                 
+     4:   <0.1190.0> 'Elixir.Circuits.I2C':'-bus_names/0-fun-0-'/1                                                                                                                                                    
+     7:  <0.1190.0> 'Elixir.Circuits.I2C':detect_and_print/2                                                                                                                                                          
+     8:   <0.1190.0> 'Elixir.Circuits.I2C':detect_devices/1                                                                                                                                                           
+     9:    <0.1190.0> 'Elixir.Circuits.I2C':open/1                                                                                                                                                                    
+    11:    <0.1190.0> 'Elixir.Circuits.I2C':detect_devices/1                                                                                                                                                          
+    12:     <0.1190.0> 'Elixir.Circuits.I2C':'-detect_devices/1-fun-0-'/2                                                                                                                                             
+    13:      <0.1190.0> 'Elixir.Circuits.I2C':'device_present?'/2                                                                                                                                                     
+    14:       <0.1190.0> 'Elixir.Circuits.I2C':read/3                                                                                                                                                                 
+    15:        <0.1190.0> 'Elixir.Circuits.I2C':read/4                                                                                                                                                                
+    16:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2 
 
 In this case it may even be a good idea to copy the '/data/edbg.trace' trace
 output file to your development host for further inspection.
+
+But let's continue this trace session on our Nerves device:
+
+    tlist> r 15                                                                                                                                                                                                         
+                                                                                                                                                                                                                    
+    Call: 'Elixir.Circuits.I2C':read/4 , return value:                                                                                                                                                                  
+    -----------------------------------                                                                                                                                                                                 
+    {error,i2c_nak}  
+
+There seem to be a lot of retries made when trying to read from the I2C sensors.
+We can go to the bottom and find when we succeed.
+
+    tlist> b                                                                                                                                                                                                            
+    tlist> u                                                                                                                                                                                                            
+    1408:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2                                                                                                                                                              
+    1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3                                                                                                                                                  
+    1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1                                                                                                                                                                   
+    1420:   <0.1190.0> 'Elixir.Circuits.I2C':'-detect_and_print/2-fun-0-'/1                                                                                                                                             
+    1422:   <0.1190.0> 'Elixir.Circuits.I2C':'-detect_and_print/2-fun-0-'/1                                                                                                                                             
+    1424:   <0.1190.0> 'Elixir.Circuits.I2C':'-detect_and_print/2-fun-0-'/1                                                                                                                                             
+    tlist> u                                                                                                                                                                                                            
+    1392:     <0.1190.0> 'Elixir.Circuits.I2C':'-detect_devices/1-fun-0-'/2                                                                                                                                             
+    1393:      <0.1190.0> 'Elixir.Circuits.I2C':'device_present?'/2                                                                                                                                                     
+    1394:       <0.1190.0> 'Elixir.Circuits.I2C':read/3                                                                                                                                                                 
+    1395:        <0.1190.0> 'Elixir.Circuits.I2C':read/4                                                                                                                                                                
+    1396:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2                                                                                                                                                              
+    1397:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3                                                                                                                                                  
+    1404:     <0.1190.0> 'Elixir.Circuits.I2C':'-detect_devices/1-fun-0-'/2                                                                                                                                             
+    1405:      <0.1190.0> 'Elixir.Circuits.I2C':'device_present?'/2                                                                                                                                                     
+    1406:       <0.1190.0> 'Elixir.Circuits.I2C':read/3                                                                                                                                                                 
+    1407:        <0.1190.0> 'Elixir.Circuits.I2C':read/4                                                                                                                                                                
+    1408:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2                                                                                                                                                              
+    1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3                                                                                                                                                  
+    1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1  
+
+Now we can see what the read operation returns when it suceeds:
+
+    tlist> r 1406                                                                                                                                                                                                       
+                                                                                                                                                                                                                        
+    Call: 'Elixir.Circuits.I2C':read/3 , return value:                                                                                                                                                                  
+    -----------------------------------                                                                                                                                                                                 
+    {ok,<<"9">>}
+
+We can study the input arguments:
+
+   tlist> s 1406 1                                                                                                                                                                                                     
+                                                                                                                                                                                                                    
+   Call: 'Elixir.Circuits.I2C':read/3 , argument 1:                                                                                                                                                                    
+   -----------------------------------                                                                                                                                                                                 
+   #Ref<0.1309996122.4082761737.112790>                                                                                                                                                                                
+   tlist> s 1406 2                                                                                                                                                                                                     
+                                                                                                                                                                                                                       
+   Call: 'Elixir.Circuits.I2C':read/3 , argument 2:
+   -----------------------------------
+   119                                                                                                       
+   tlist> s 1406 3                                                                                           
+                                                      
+   Call: 'Elixir.Circuits.I2C':read/3 , argument 3:    
+   -----------------------------------                                                                       
+   1   
+
+To be able to show the source of the function head we need to copy
+the trace output file to our development host where we have the source code:
+
+   ❯ scp nerves-5023:/data/edbg.trace .                                                                       
+   edbg.trace 
+   
+   iex(1)> :edbg.file('edbg.trace')
+   
+   tlist> a 1406
+   1406:       <0.1190.0> 'Elixir.Circuits.I2C':read/3
+   1407:        <0.1190.0> 'Elixir.Circuits.I2C':read/4
+   1408:         <0.1190.0> 'Elixir.Circuits.I2C':retry/2
+   1409:          <0.1190.0> 'Elixir.Circuits.I2C':'-read/4-fun-0-'/3
+   1417:    <0.1190.0> 'Elixir.Circuits.I2C':close/1
+   tlist> s 1406
+          
+   Call: 'Elixir.Circuits.I2C':read/3
+   -----------------------------------
+   def read(i2c_bus, address, bytes_to_read, opts \\ []) do
+
+                        
