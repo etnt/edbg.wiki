@@ -137,4 +137,37 @@ You stop the tracing like this:
 You show the trace output (like with edbg:file/0) like this:
 
     suptrees> tf
+
  
+## Elixir support
+It works all the same in an Elixir context, e.g here on a Nerves device:
+
+    52:S 'Elixir.NervesUEvent.Supervisor' <0.1065.0> ['Elixir.PropertyTable']
+    58:S 'Elixir.SensorHub.Supervisor' <0.1201.0> []
+    59:G   'Elixir.VEML6030' <0.1204.0> ['Elixir.VEML6030']
+    60:G   'Elixir.BMP280' <0.1203.0> ['Elixir.BMP280']
+    61:G   'Elixir.SGP30' <0.1202.0> ['Elixir.SGP30']
+    62:S 'Elixir.Shoehorn.Supervisor' <0.1051.0> []
+    
+    suptrees> g 60
+    
+    Process State: <0.1203.0>
+    #{calibration =>
+          #{par_gh1 => -70,par_gh2 => -5542,par_gh3 => 18,par_h1 => 819,
+            par_h2 => 1002,par_h3 => 0,par_h4 => 45,par_h5 => 20,par_h6 => 120,
+            par_h7 => -100,par_p1 => 36852,par_p10 => 30,par_p2 => -10254,
+            par_p3 => 88,par_p4 => 10761,par_p5 => -289,par_p6 => 30,par_p7 => 43,
+            par_p8 => -2794,par_p9 => -2536,par_t1 => 25937,par_t2 => 26424,
+            par_t3 => 3,range_switching_error => 0,res_heat_range => 1,
+            res_heat_val => 57,type => bme680},
+      last_measurement =>
+          #{'__struct__' => 'Elixir.BMP280.Measurement',
+            altitude_m => -238.81177548373972,dew_point_c => 8.105856887666265,
+            gas_resistance_ohms => 57747.96852610771,
+            humidity_rh => 36.055175197091295,pressure_pa => 102863.57641182805,
+            temperature_c => 24.082313736431388,timestamp_ms => 875183},
+      sea_level_pa => 100000,sensor_type => bme680,
+      transport =>
+          #{'__struct__' => 'Elixir.BMP280.Transport',address => 119,
+            i2c => #Ref<0.215455982.4082761740.104730>}}
+
