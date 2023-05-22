@@ -142,12 +142,15 @@ You show the trace output (like with edbg:file/0) like this:
 ## Elixir support
 It works all the same in an Elixir context, e.g here on a Nerves device:
 
+    iex(1)> :edbg.suptrees()
+    ...snip...
     52:S 'Elixir.NervesUEvent.Supervisor' <0.1065.0> ['Elixir.PropertyTable']
     58:S 'Elixir.SensorHub.Supervisor' <0.1201.0> []
     59:G   'Elixir.VEML6030' <0.1204.0> ['Elixir.VEML6030']
     60:G   'Elixir.BMP280' <0.1203.0> ['Elixir.BMP280']
     61:G   'Elixir.SGP30' <0.1202.0> ['Elixir.SGP30']
     62:S 'Elixir.Shoehorn.Supervisor' <0.1051.0> []
+    ...snip...
     
     suptrees> g 60
     
