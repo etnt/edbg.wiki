@@ -4,6 +4,8 @@ by using the `edbg:i/2` command, as in the example below:
     1> edbg:i(yaws_server, 1189).
     ok
 
+Here we say that we want to debug the module: `yaws_server` and set a break point
+at row `1189`.
 We now run some test that can trigger the break point to trigger.
 To see if any process has hit the break point we do:
 
