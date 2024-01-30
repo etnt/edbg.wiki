@@ -289,6 +289,33 @@ We can toggle on/off the display of the memory output:
     tlist> off memory
     turning off display of memory usage
 
+## Trace a particular Process
+
+By using `edbg:fpid/1,2` you trace a particular process; this will result in
+all Modules that execute code within that process will be traced.
+
+By using `edbg:fpid/1` , you only have to specify the Process Identifier of the
+process to be traced. Some default options will be set as shown in the example below: 
+
+                                                                                                                                                                                                        
+    %% The Options are set to be:   
+    %%                                                                                                                                                                                                                                                                                                                                                                               
+    %%   [dump_output_eager,                                                                                                                                                                                   
+    %%    send_receive,                                                                                                                                                                                        
+    %%    {max_msgs, 1000000}
+    %%.  ]     
+    > edbg:fpid(<Pid>).
+
+By using `edbg:fpid/2` you can set the Options yourself, which are the same as for `fstart/2`.
+See the example below:
+
+    > edbg:fpid(<Pid>, <ListOfOptions>).
+
+[!Note]
+> When debugging a problem, you can add this to you code when you want to trace your process
+> while running some part of the code. Example: ... , edbg:fpid(self()), some_code(...), edbg:fstop(), ... 
+
+
 ## Default values in ~/.edbg
 
 It is possible to define some default values in your `~/.edbg` file.
