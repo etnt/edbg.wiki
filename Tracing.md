@@ -311,8 +311,7 @@ See the example below:
 
     > edbg:fpid(<Pid>, <ListOfOptions>).
 
-[!Note]
-> When debugging a problem, you can add this to you code when you want to trace your process
+> NOTE: When debugging a problem, you can add this to you code when you want to trace your process
 > while running some part of the code. Example: ... , edbg:fpid(self()), some_code(...), edbg:fstop(), ... 
 
 
