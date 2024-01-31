@@ -314,6 +314,17 @@ See the example below:
 > NOTE: When debugging a problem, you can add this to you code when you want to trace your process
 > while running some part of the code. Example: ... , edbg:fpid(self()), some_code(...), edbg:fstop(), ... 
 
+## Trace spawned and/or linked processes
+
+By using any of the following options it is possible to extend the tracing to any
+spawned or linked process:
+
+* __set_on_spawn__ : Makes any process created by a traced process inherit its trace flags, including flag set_on_spawn.
+* __set_on_first_spawn__ : Makes the first process created by a traced process inherit its trace flags, excluding flag set_on_first_spawn.
+* __set_on_link__ : Makes any process linked by a traced process inherit its trace flags, including flag set_on_link.
+* __set_on_first_link__ : Makes the first process linked to by a traced process inherit its trace flags, excluding flag set_on_first_link.
+
+
 
 ## Default values in ~/.edbg
 
