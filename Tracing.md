@@ -183,7 +183,44 @@ with the `fr` (Find Return value):
     Call: yaws:make_allow_header/1 , return value:
     -----------------------------------
     ["Allow: GET, POST, OPTIONS, HEAD\r\n"]
+ 
+## edbg:fhelp()
+
+To get a short help summary from the Erlang shell, call: `edbg:fhelp()`
+Example:
+
+    1> edbg:fhelp().
     
+    edbg:fstart(ModFunList, Opts)
+    edbg:fstop()
+    edbg:file()
+    edbg:file(FileName)
+    edbg:fpid(Pid)
+    edbg:fpid(Pid, Opts)
+    
+    ModFunList is a list of module names (atoms) or tuples {ModName, FunName}.
+    
+    Opts is a list of option tuples:
+    
+    {log_file, FileName}     : file where to store trace output
+                               default is: edbg.trace_result
+    {cfg_file, FileName}     : file where to store config
+                               default is: edbg_trace.config
+                               use 'false' to turn it off
+    {max_msgs, MaxNumOfMsgs} : max number of trace messages
+                               default = 1000
+    {trace_time, Seconds}    : max time to trace
+                               default = 10 seconds
+    {trace_spec, Spec}       : see the erlang:trace/3 docs
+                               default = all
+    dump_output_eager        : trace output goes to file often
+    dump_output_lazy         : trace output goes to file when done (default)
+    monotonic_ts             : show the elapsed monotonic nano seconds
+    send_receive             : trace send/receive messages from 'known' pids
+    memory                   : track the memory usage of the 'known' pids
+
+We will now go through the various options more in detail.
+   
 ## The monotonic_ts Option    
 
 By using the option `monotonic_ts`, we will also see the
