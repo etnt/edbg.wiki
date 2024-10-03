@@ -25,6 +25,7 @@ loading the trace info to be displayed.
     (s)how <N> [<ArgN>] (r)etval <N> ra(w) <N>
     (pr)etty print record <N> <ArgN>
     (f)ind <RegExp> [<ArgN> <ArgRegExp>] | ~r<RegExp>
+    (fp) following process (up) unfollowing process
     (on)/(off) send_receive | memory
     (p)agesize <N> (q)uit
     (set) <Var> <N> [<ArgN>]  (let) <Var> <Expr>
@@ -183,6 +184,27 @@ with the `fr` (Find Return value):
     Call: yaws:make_allow_header/1 , return value:
     -----------------------------------
     ["Allow: GET, POST, OPTIONS, HEAD\r\n"]
+
+## Follow/Unfollow a Process
+
+You can filter out trace messages shown for a particular process by using
+the `fp` (follow process) and `up` (unfollow process) commands. The process
+followed is the process shown on the line you have specified with the `at`
+command. 
+
+Example:
+
+    253:            <0.931.0> foo_session:connect/8
+    254:             <0.931.0> foo:new/6
+    256: <0.247.0> bar:add_stuff/2
+    257:  <0.247.0> bar:'-add_stuff/2-fun-1-'/1
+    tlist> fp
+    following process: <0.931.0>
+    tlist> a
+    253:            <0.931.0> foo:connect/8
+    254:             <0.931.0> foo:new/6
+    266:              <0.931.0> foo:make_progress/1
+    299:              <0.931.0> foo:'-make_progress_funs/1-fun-0-'/4
  
 ## edbg:fhelp()
 
