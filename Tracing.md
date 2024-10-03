@@ -201,7 +201,7 @@ Example:
     tlist> fp
     following process: <0.931.0>
     tlist> a
-    253:            <0.931.0> foo:connect/8
+    253:            <0.931.0> foo_session:connect/8
     254:             <0.931.0> foo:new/6
     266:              <0.931.0> foo:make_progress/1
     299:              <0.931.0> foo:'-make_progress_funs/1-fun-0-'/4
