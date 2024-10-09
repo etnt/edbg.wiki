@@ -10,6 +10,10 @@ Apart from the starting node you can also restrict the max depth of the tree and
 you can specify a list of items to be printed for each process. These items are
 the key values that you get in return from the `erlang:process_info/1` function.
 
+* `edbg:pp_tree(StartPid)`
+* `edbg:pp_tree(StartPid, ItemsList)`
+* `edbg:pp_tree(StartPid, MaxDepth, ItemsList)`
+
 The function returns: `{ok, NumOfLinesPrinted}`
 
 Example: 
